@@ -1,0 +1,17 @@
+name: Gerar ISO
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md', 'docs/**']
+permissions:
+  contents: write
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo TZ_OS=America/Bahia bash os/build_iso.sh
+      - run: gh release create "iso-${{ github.run_number }}" V_system_26.iso --target "$GITHUB_SHA" --title "V_system_26" --notes "ISO do V_system_26" --latest
+        env:
+          GH_TOKEN: ${{ github.token }}

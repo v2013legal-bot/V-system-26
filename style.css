@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+:root{color-scheme:dark;--ink:#10141e;--blue:#0a32b4;--silver:#c8cbd2;--muted:#8290ae}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#0a32b4}body{color:#e8ecf5;font-family:'Space Mono',monospace;touch-action:pan-x pan-y}.shell{position:relative;width:100vw;height:100vh;height:100dvh;margin:0;padding:0;background:#0a32b4}#screen{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none;image-rendering:auto}
+#start-control{position:absolute;z-index:2;left:39.0625%;top:40%;width:21.875%;height:6.667%;padding:0;border:0;background:transparent;opacity:0;cursor:pointer}
+#start-control[hidden]{display:none}
+body.landscape-fallback #screen{position:fixed;left:50%;top:50%;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}
+body.landscape-fallback #start-control{position:fixed;left:calc(50% + 6.667vw);top:50%;width:6.667vw;height:21.875vh;transform:translate(-50%,-50%)}
+#start-control:focus-visible{outline:2px solid #fff;opacity:.12}

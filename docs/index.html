@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar V_system_26</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a32b4;color:#fff;font:16px/1.5 monospace}
+main{background:#2d2d32;border-radius:10px;padding:28px;margin:16px;max-width:440px;text-align:center}
+a#baixar{display:block;background:#e3e8f2;color:#10141e;border-radius:4px;padding:14px;margin:20px 0;font-weight:bold;text-decoration:none}
+a#baixar:not([href]){opacity:.45}
+ol{text-align:left;color:#c8cbd2;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>V_system_26</h1>
+  <p>Sistema operacional em ISO (cerca de 1,8 GB)</p>
+  <a id="baixar">BAIXAR ISO</a>
+  <p id="aviso" hidden>O link de download ainda não foi configurado.</p>
+  <ol>
+    <li>Baixe o arquivo V_system_26.iso.</li>
+    <li>Grave num pendrive (Rufus ou balenaEtcher) ou abra numa máquina virtual de 64 bits com 4 GB de RAM.</li>
+    <li>Dê boot por ele.</li>
+  </ol>
+</main>
+<script>
+// Coloque aqui "usuario/repositorio" do GitHub. Se a página estiver no GitHub Pages, pode deixar vazio.
+let REPO = 'v2013legal-bot/V-system-26';
+const dono = location.hostname.match(/^(.+)\.github\.io$/), nome = location.pathname.split('/')[1];
+if (!REPO && dono && nome && !nome.includes('.')) REPO = dono[1] + '/' + nome;
+if (REPO) document.getElementById('baixar').href = 'https://github.com/' + REPO + '/releases/latest/download/V_system_26.iso';
+else document.getElementById('aviso').hidden = false;
+</script>
+</body>
+</html>
